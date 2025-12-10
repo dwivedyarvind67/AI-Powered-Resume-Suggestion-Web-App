@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Welcome</h2>
+    <p>
+      This app generates resume bullet‑point suggestions based on your target role and skills.
+      Create an account, log in, and try it from the Dashboard.
+    </p>
+    <p>
+      <a class="btn" href="{{ url_for('pages.register') }}">Get started</a>
+    </p>
+  </section>
+{% endblock %}

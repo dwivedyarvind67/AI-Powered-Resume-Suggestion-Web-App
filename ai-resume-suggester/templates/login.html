@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Login</h2>
+    <form method="post">
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+
+      <label>Password
+        <input type="password" name="password" required />
+      </label>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p>
+      Don't have an account?
+      <a href="{{ url_for('pages.register') }}">Register</a>
+    </p>
+  </section>
+{% endblock %}

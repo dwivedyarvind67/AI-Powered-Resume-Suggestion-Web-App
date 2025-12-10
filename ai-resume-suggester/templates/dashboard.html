@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Create Resume Suggestions</h2>
+    <form method="post">
+      <label>Target role
+        <input type="text" name="target_role" value="Full Stack Developer" required />
+      </label>
+
+      <label>Skills (comma separated)
+        <input type="text" name="skills" value="Python, Flask, MongoDB, Node.js" />
+      </label>
+
+      <button type="submit" class="btn">Generate</button>
+    </form>
+
+    {% if suggestions %}
+      <div class="suggestions">
+        <h3>Generated bullet points</h3>
+        <ul>
+          {% for s in suggestions %}
+            <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>My Saved Profiles</h2>
+    {% if resumes and resumes|length %}
+      {% for r in resumes %}
+        <div class="resume-item">
+          <h3>{{ r.target_role }}</h3>
+          <p><strong>Skills:</strong> {{ r.skills|join(", ") }}</p>
+          <ul>
+            {% for s in r.suggestions %}
+              <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No profiles yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Resume Suggester</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <h1><a href="{{ url_for('pages.index') }}">AI Resume Suggester</a></h1>
+
+    <nav>
+      {% if access_token %}
+        <a href="{{ url_for('pages.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('pages.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('pages.login') }}">Login</a>
+        <a href="{{ url_for('pages.register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="app-main">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}
+            <p>{{ m }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
